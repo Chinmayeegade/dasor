@@ -71,11 +71,8 @@ robust/                  exact moment-ambiguity experiment and CSV outputs
 tests/                   numerical invariants and CVaR tests
 ```
 
-## Empirical extension (not performed)
-`python empirical_adapter.py path/to/depth.csv --quantity 1000` accepts *prepared*, synchronized observations. Columns: `timestamp` (UTC datetime), `A,B,C,D` (nonnegative integer shares executable at a common price cap and intended arrival horizon), `stress` (0 or 1, determined using information available at the decision time). Use a single instrument and side, consistent currency and units. The adapter uses a chronological 70/30 split with an optional boundary embargo (`--embargo-seconds`), not a raw exchange replay. Its results remain a depth-proxy benchmark, not realized fills. No real files are supplied. A real study must reconstruct books from event streams, account for local-clock synchronization and staleness, align price limits, include fees/impact and assess live execution or a defensible counterfactual. Tardis documents free first-of-month crypto samples; these are not equity evidence. US equity multi-venue feeds would be needed for an equity claim.
 
-## Prior work and limitations
-Ghost liquidity and stochastic routing are established topics, not inventions of DASOR. Our contribution is a small, transparent controlled experiment isolating within-regime dependence, including failure modes. It is not a claim of academic priority. No market data, live fills, queue position, maker identity inference, adaptive routing, order-level cancellation event replay, transaction costs or causal identification are implemented. This prototype was generated with AI assistance; review and reproduce it before making personal research claims.
+## Prior work
 
 - Degryse et al., *Cross-Venue Liquidity Provision: High Frequency Trading and Ghost Liquidity*, ESMA WP 2020-04: https://www.esma.europa.eu/document/esma-working-paper-hft-and-ghost-liquidity
 - *Duplicated Orders, Swift Cancellations, and Fast Market Making in Fragmented Markets*: https://doi.org/10.1287/mnsc.2023.01789
