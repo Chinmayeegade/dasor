@@ -15,7 +15,7 @@ Two Marshall–Olkin-style shock laws match all four marginal and six pairwise w
 | Worst-case mean + CVaR90 objective reduction (vs. maximum entropy) | 6.03% |
 | Maximum regret reduction (within tested family, vs. maximum entropy) | 24.83% |
 
-These reductions belong to **different policies**; the fully robust policy actually has higher maximum regret than the maximum-entropy baseline within the chosen shock family. Results depend on illustrative, exploratory hazards and are not empirical estimates. See [robust/README.md](robust/README.md) and [routing results](robust/routing_results.csv).
+These reductions belong to **different policies**; the fully robust policy actually has higher maximum regret than the maximum-entropy baseline within the chosen shock family.
 
 ```bash
 python -m pip install -r requirements.txt
