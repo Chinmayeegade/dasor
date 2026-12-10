@@ -1,0 +1,7 @@
+# DASOR v2: moment ambiguity and common-shock routing
+
+Run `python -m pip install numpy scipy` and `python experiment.py`.
+
+This standalone extension uses exact enumeration of 16 binary withdrawal states, independent exponential shock arrivals over a normalized unit horizon, and a discrete 1,000-share allocation grid (50-share steps; 600 per venue cap). No real market data or random simulation is used. The synthetic hazards and CVaR level (90%) are illustrative, selected in an exploratory parameter sweep; the results are not held-out empirical findings. A pair-shock and global-shock endpoint share marginal and pairwise moments exactly. The full ambiguity LP includes every joint law matching those moments, not only common-shock laws. CVaR is computed with fractional tail atoms. The maximum entropy model is a pairwise-only completion. The minimax-regret variant is optimized over 21 shock settings, not over the full moment ambiguity set. Loss is unfilled shares assuming binary withdrawals, no fees, no rerouting and no replenishment. Expected shortfall and CVaR are weighted equally. The robust guarantee is about the worst-case objective within the exact moment set, not regret or out-of-set performance. No production trading or latency claims are made.
+
+Outputs: routing_results.csv, shock_sweep.csv, parameter_sensitivity.csv. The script checks moment equality, maximum-entropy calibration, and that the robust CVaR bound dominates each common-shock scenario.
